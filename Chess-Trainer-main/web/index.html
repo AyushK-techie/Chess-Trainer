@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Trainer</title>
+<meta name="claude:search" content="A chess website with puzzles and a simple computer opponent. Click or tap a piece, then a square. It has clocks, hints, undo, board flip and a move list.">
+<style>
+  :root { color-scheme:light; --bg:#f6f3ee; --text:#222; --card:#fff; --light:#f0d9b5; --dark:#b58863; --pick:#f6e05e; --accent:#2f6f4f; }
+  @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --bg:#1d1d1b; --text:#eee; --card:#2a2a27; --light:#c9b48f; --dark:#86694a; --pick:#d4b93c; } }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; text-align:center; }
+  main { width:min(94vw,480px, 70vh); min-width:280px; margin:auto; }
+  h1 { font-size:1.4rem; margin:4px; }
+  button, select { padding:9px 12px; margin:3px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-size:1rem; }
+  button.on { outline:3px solid var(--pick); }
+  #board { display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); aspect-ratio:1; container-type:size; }
+  .sq { display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; overflow:hidden; font-size:9cqw; line-height:1; cursor:pointer; user-select:none; touch-action:manipulation; }
+  .light { background:var(--light); } .dark { background:var(--dark); } .picked, .last { background:var(--pick); }
+  .target { box-shadow:inset 0 0 0 4px var(--accent); }
+  .w { color:#fff; text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000; } .b { color:#111; }
+  #msg { min-height:3em; margin:8px 0; font-weight:600; }
+  #moves { background:var(--card); border-radius:8px; padding:8px; max-height:110px; overflow:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Chess Trainer</h1>
+  <div><button id="puzzle">Puzzles</button><button id="computer">vs Computer</button></div>
+  <div id="clocks"></div>
+  <div id="board"></div>
+  <div id="msg" aria-live="polite"></div>
+  <button id="new">Restart</button><button id="undo">Undo</button><button id="flip">Flip board</button><button id="hint">Hint</button><button id="next">Next puzzle</button>
+  <label>Promote to <select id="promo"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></label>
+  <div id="moves"></div>
+</main>
+<script src="chess.js"></script>
+<script src="puzzles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
