@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Trainer</title>
+<style>
+  :root { --bg:#f6f3ee; --text:#222; --light:#f0d9b5; --dark:#b58863; --pick:#f6e05e;
+          --dot:rgba(0,0,0,.25); --card:#fff; --accent:#2f6f4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d1d1b; --text:#eee; --light:#c9b48f; --dark:#86694a; --pick:#d4b93c;
+            --card:#2a2a27; --accent:#5fb487; }
+  }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text);
+         font-family:system-ui, sans-serif; display:flex; flex-direction:column; align-items:center; }
+  h1 { font-size:1.4rem; margin:4px 0; }
+  #board { display:grid; grid-template-columns:repeat(8,1fr); width:min(92vw,480px);
+           aspect-ratio:1; border:3px solid var(--dark); }
+  .sq { display:flex; align-items:center; justify-content:center; position:relative;
+        font-size:min(9vw,48px); cursor:pointer; user-select:none; }
+  .sq.light { background:var(--light); } .sq.dark { background:var(--dark); }
+  .sq.picked { background:var(--pick); }
+  .sq.target::after { content:""; width:28%; height:28%; border-radius:50%; background:var(--dot); position:absolute; }
+  .w { color:#fff; text-shadow:0 0 2px #000, 0 0 2px #000, 0 0 2px #000; }
+  .b { color:#111; }
+  #panel { width:min(92vw,480px); margin-top:12px; background:var(--card); padding:12px; border-radius:8px; }
+  #theme { font-weight:600; } #msg { min-height:3em; margin:8px 0; }
+  button { padding:8px 14px; margin-right:6px; border:0; border-radius:6px;
+           background:var(--accent); color:#fff; font-size:1rem; cursor:pointer; }
+</style>
+</head>
+<body>
+<h1>Chess Trainer</h1>
+<div id="board"></div>
+<div id="panel">
+  <div id="msg"></div>
+  <button id="hint">Hint</button><button id="retry">Take back</button><button id="next">Next puzzle</button>
+</div>
+<script src="chess.js"></script>
+<script src="puzzles.js"></script>
+<script src="board.js"></script>
+<script src="puzzle.js"></script>
+<script>
+const message = document.getElementById("msg");
+const say = text => { message.textContent = text; };
+const board = createBoard(document.getElementById("board"), (from, to) => runner.attempt(from, to));
+const runner = createRunner(PUZZLES, board, say);
+document.getElementById("hint").onclick = runner.hint;
+document.getElementById("retry").onclick = runner.retry;
+document.getElementById("next").onclick = runner.next;
+runner.load();
+</script>
+</body>
+</html>
