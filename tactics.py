@@ -17,7 +17,10 @@ def describe(pos, square):
 
 def can_force_mate(pos, depth):
     """Can the side to move checkmate within `depth` of its own moves?"""
-    return any(move_forces_mate(pos, m, depth) for m in legal_moves(pos))
+    for move in legal_moves(pos):
+        if move_forces_mate(pos, move, depth):
+            return True
+    return False
 
 
 def move_forces_mate(pos, move, depth):
@@ -28,7 +31,10 @@ def move_forces_mate(pos, move, depth):
     if depth == 1:
         return False
     # every reply of the opponent must still lose
-    return all(can_force_mate(make_move(after, r), depth - 1) for r in replies)
+    for reply in replies:
+        if not can_force_mate(make_move(after, reply), depth - 1):
+            return False
+    return True
 
 
 def hanging(pos, side):
@@ -80,12 +86,15 @@ def why_wrong(pos, move):
     """Explain in one sentence what is wrong with a move."""
     after = make_move(pos, move)
     if not legal_moves(after) and not in_check(after, after.turn):
-        return "That is stalemate, so the game is only a draw."
+        return "Careful, that is stalemate, so the game ends in a draw."
     for reply in legal_moves(after):
         if move_forces_mate(after, reply, 1):
-            return "That lets your opponent checkmate you in one move."
+            return "Watch out, your opponent can now checkmate you in one move."
     loose = hanging(after, pos.turn)
     if loose:
-        biggest = max(loose, key=lambda s: VALUE[piece_at(after, s).lower()])
+        biggest = loose[0]
+        for square in loose:
+            if VALUE[piece_at(after, square).lower()] > VALUE[piece_at(after, biggest).lower()]:
+                biggest = square
         return f"Your {describe(after, biggest)} can now be captured for free or cheaply."
-    return "It is safe, but it does not win anything. Look for something stronger."
+    return "That move is safe, but there is a stronger one. Try again!"

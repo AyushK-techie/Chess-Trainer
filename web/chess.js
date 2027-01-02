@@ -193,16 +193,16 @@ function whyWrong(pos, move) {
   const after = makeMove(pos, move);
   const replies = legalMoves(after);
   if (replies.length === 0 && !inCheck(after, after.turn)) {
-    return "That is stalemate, so the game is only a draw.";
+    return "Careful, that is stalemate, so the game ends in a draw.";
   }
   if (replies.some(r => moveForcesMate(after, r, 1))) {
-    return "That lets your opponent checkmate you in one move.";
+    return "Watch out, your opponent can now checkmate you in one move.";
   }
   const loose = hanging(after, pos.turn);
   if (loose.length > 0) {
     return "Your " + describe(after, loose[0]) + " can now be captured for free or cheaply.";
   }
-  return "It is safe, but it does not win anything. Look for something stronger.";
+  return "That move is safe, but there is a stronger one. Try again!";
 }
 
 if (typeof module !== "undefined") {
